@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devang Kapoor | Gameplay & Engine Programmer</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#0a0a0a',
+                            dark: '#131314',
+                            green: '#001a0f', 
+                            greenLight: '#012b19', 
+                            grey: '#222222',
+                            lightGrey: '#333333'
+                        }
+                    },
+                    transitionProperty: {
+                        'width': 'width',
+                        'spacing': 'margin, padding',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555; 
+        }
+
+        /* Sidebar Scrollbar (Internal) */
+        .sidebar-scroll::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .sidebar-scroll::-webkit-scrollbar-track {
+            background: transparent; 
+        }
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.2); 
+            border-radius: 4px;
+        }
+
+        /* Hide scrollbar for connect icons */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Hero Image Overlay */
+        .hero-bg {
+            background-image: url('res/img/me2.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .nav-link.active {
+            color: #10b981;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #10b981;
+        }
+    </style>
+</head>
+<body class="bg-brand-black text-white font-sans antialiased selection:bg-emerald-500 selection:text-white overflow-x-hidden">
+
+    <!-- Top Navigation -->
+    <nav class="fixed top-0 left-0 w-full bg-brand-black/95 backdrop-blur-md z-[60] border-b border-white/10 h-16 flex items-center justify-between px-6 md:px-12">
+        <div class="flex items-center gap-4 cursor-pointer" onclick="window.scrollTo(0,0)">
+            <div class="w-10 h-10 rounded-full border-2 border-white/20 overflow-hidden">
+                <img src="res/img/me.jpeg" alt="Devang Kapoor Profile" class="w-full h-full object-cover">
+            </div>
+            <h1 class="text-xl font-bold tracking-widest uppercase">Devang Kapoor</h1>
+        </div>
+        <div class="hidden md:flex gap-8 text-sm font-semibold tracking-wider uppercase">
+            <a href="#home" class="nav-link relative hover:text-emerald-400 transition-colors py-1">Home</a>
+            <a href="#games" class="nav-link relative hover:text-emerald-400 transition-colors py-1">Games</a>
+            <a href="#game-jams" class="nav-link relative hover:text-emerald-400 transition-colors py-1">Game Jams</a>
+            <a href="#about" class="nav-link relative hover:text-emerald-400 transition-colors py-1">About</a>
+        </div>
+        <div class="md:hidden text-2xl">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- LEFT SIDEBARS (Stacked: Experience & Education) -->
+    <div class="fixed left-0 top-24 bottom-12 flex flex-col gap-4 z-50 pointer-events-none w-[450px] items-start justify-start">
+        
+        <!-- Left Sidebar 1: Experience -->
+        <aside class="pointer-events-auto w-12 hover:w-full h-[220px] bg-brand-dark border border-white/20 border-l-0 rounded-r-xl flex shrink-0 transition-all duration-500 overflow-hidden relative group shadow-[5px_0_25px_rgba(0,0,0,0.8)]">
+            <!-- Expanded Content (Left aligned inside the expanded space) -->
+            <div class="w-[450px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-150 p-5 flex flex-col h-full absolute left-12 border-l border-white/10">
+                <h2 class="text-sm font-bold uppercase tracking-wider mb-4 border-b border-white/20 pb-1">Experience</h2>
+                <div class="flex gap-6 overflow-x-auto sidebar-scroll items-start px-2 pb-2 flex-1">
+                    <!-- founder -->
+                    <div class="flex flex-col items-center text-center gap-2 shrink-0 w-28">
+                        <a href="https://www.linkedin.com/company/whack-er-mole-studios" target="_blank" class="block w-16 h-16 rounded-full border-2 border-white/20 overflow-hidden hover:border-emerald-400 transition-colors">
+                            <img src="res/img/WEMS.jpeg" alt="Whack-Er-Mole Studios class="w-full h-full object-cover">
+                        </a>
+                        <span class="text-xs font-semibold leading-tight">Whack-Er-Mole Studios<br><span class="text-[10px] text-gray-400 font-normal">Founder</span></span>
+                    </div>
+                    <!-- Galic Entertainment -->
+                    <div class="flex flex-col items-center text-center gap-2 shrink-0 w-28">
+                        <a href="https://www.gallicentertainment.com/" target="_blank" class="block w-16 h-16 rounded-full border-2 border-white/20 overflow-hidden hover:border-emerald-400 transition-colors">
+                            <img src="res/img/GE.jpg" alt="Gallic Entertainment" class="w-full h-full object-cover">
+                        </a>
+                        <span class="text-xs font-semibold leading-tight">Gallic Entertainment<br><span class="text-[10px] text-gray-400 font-normal">Junior Programmer</span></span>
+                    </div>
+                    <!-- Add more experience nodes here to test scrolling -->
+                    <div class="flex flex-col items-center text-center gap-2 shrink-0 w-28">
+                        <a href="https://www.gauravgo.com/" target="_blank" class="block w-16 h-16 rounded-full border-2 border-white/20 overflow-hidden hover:border-emerald-400 transition-colors">
+                            <img src="res/img/GG.png" alt="GauravGo Games class="w-full h-full object-cover">
+                        </a>
+                        <span class="text-xs font-semibold leading-tight">GauravGo Games<br><span class="text-[10px] text-gray-400 font-normal">Intern</span></span>
+                    </div>
+                </div>
+            </div>
+            <!-- Collapsed Icon (Stays on the left edge) -->
+            <div class="absolute inset-y-0 left-0 w-12 bg-brand-dark flex flex-col items-center py-6 text-white z-10 border-r border-white/10">
+                <i class="fa-solid fa-briefcase mt-2 text-lg"></i>
+                <div class="-rotate-90 whitespace-nowrap tracking-widest text-xs uppercase mt-12 font-bold">Work</div>
+            </div>
+        </aside>
+
+        <!-- Left Sidebar 2: Education -->
+        <aside class="pointer-events-auto w-12 hover:w-full h-[220px] bg-brand-dark border border-white/20 border-l-0 rounded-r-xl flex shrink-0 transition-all duration-500 overflow-hidden relative group shadow-[5px_0_25px_rgba(0,0,0,0.8)]">
+            <!-- Expanded Content -->
+            <div class="w-[450px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-150 p-5 flex flex-col h-full absolute left-12 border-l border-white/10">
+                <h2 class="text-sm font-bold uppercase tracking-wider mb-4 border-b border-white/20 pb-1">Education</h2>
+                <div class="flex gap-6 overflow-x-auto sidebar-scroll items-start px-2 pb-2 flex-1">
+                    <div class="flex flex-col items-center text-center gap-2 shrink-0 w-32">
+                        <a href="https://www.abertay.ac.uk/course-search/postgraduate-taught/computer-games-technology/" target="_blank" class="block w-16 h-16 rounded-full border-2 border-white/20 overflow-hidden hover:border-emerald-400 transition-colors">
+                            <img src="res/img/UK_Abertay-University.jpg" alt="Abertay University" class="w-full h-full object-cover">
+                        </a>
+                        <span class="text-xs font-semibold leading-tight">Abertay University<br><span class="text-[10px] text-gray-400 font-normal">MSc Computer Games Tech</span></span>
+                    </div>
+                    <div class="flex flex-col items-center text-center gap-2 shrink-0 w-32">
+                        <a href="https://www.google.com/search?client=firefox-b-d&q=vitbhopal" target="_blank" class="block w-16 h-16 rounded-full border-2 border-white/20 overflow-hidden hover:border-emerald-400 transition-colors">
+                            <img src="res/img/VitB.png" alt="VIT Bhopal" class="w-full h-full object-cover">
+                        </a>
+                        <span class="text-xs font-semibold leading-tight">VIT Bhopal<br><span class="text-[10px] text-gray-400 font-normal">B.Tech Computer Science and Engineering</span></span>
+                    </div>
+                </div>
+            </div>
+            <!-- Collapsed Icon -->
+            <div class="absolute inset-y-0 left-0 w-12 bg-brand-dark flex flex-col items-center py-6 text-white z-10 border-r border-white/10">
+                <i class="fa-solid fa-graduation-cap mt-2 text-lg"></i>
+                <div class="-rotate-90 whitespace-nowrap tracking-widest text-xs uppercase mt-16 font-bold">Education</div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- RIGHT SIDEBAR (Full Height Resume & Connect) -->
+    <aside class="fixed right-0 top-16 h-[calc(100vh-4rem)] w-12 hover:w-[600px] bg-brand-dark border-l border-white/20 transition-all duration-500 flex z-[55] group shadow-[-10px_0_30px_rgba(0,0,0,0.9)] overflow-hidden">
+        <!-- Collapsed Icon -->
+        <div class="absolute inset-y-0 right-0 w-12 flex flex-col items-center justify-center text-white bg-brand-dark z-10 border-l border-white/10 group-hover:opacity-0 transition-opacity duration-200">
+            <div class="rotate-90 whitespace-nowrap tracking-widest text-sm uppercase font-bold flex items-center gap-4">
+                <i class="fa-solid fa-file-pdf -rotate-90"></i> RESUME
+            </div>
+        </div>
+        <!-- Expanded Content -->
+        <div class="w-[600px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-150 p-6 flex flex-col h-full absolute right-0">
+            
+            <h2 class="text-lg font-bold uppercase tracking-wider mb-4 border-b border-white/20 pb-2 pr-12">Connect & Resume</h2>
+            
+            <!-- Social Logos (Scrollable horizontally) -->
+            <div class="flex gap-4 mb-6 overflow-x-auto pb-2 scrollbar-hide pr-12">
+                <!--a href="https://github.com" target="_blank" class="w-12 h-12 rounded-full bg-white/10 hover:bg-emerald-600 flex items-center justify-center transition-colors shrink-0">
+                    <i class="fa-brands fa-github text-xl"></i>
+                </a>-->
+                <a href="https://www.linkedin.com/in/dkrr" target="_blank" class="w-12 h-12 rounded-full bg-white/10 hover:bg-emerald-600 flex items-center justify-center transition-colors shrink-0">
+                    <i class="fa-brands fa-linkedin-in text-xl"></i>
+                </a>
+                <!--<a href="https://steamcommunity.com" target="_blank" class="w-12 h-12 rounded-full bg-white/10 hover:bg-emerald-600 flex items-center justify-center transition-colors shrink-0">
+                    <i class="fa-brands fa-steam text-xl"></i>
+                </a>-->
+                <a href="mailto:devangkapoor@zohomail.in" class="w-12 h-12 rounded-full bg-white/10 hover:bg-emerald-600 flex items-center justify-center transition-colors shrink-0">
+                    <i class="fa-solid fa-envelope text-xl"></i>
+                </a>
+            </div>
+
+            <div class="flex justify-between items-center mb-4 pr-12">
+                <h3 class="text-sm text-white/70 font-semibold uppercase tracking-wider">My Resume</h3>
+                <a href="#" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded transition-colors font-semibold shadow-lg flex items-center gap-2">
+                    <i class="fa-solid fa-download"></i> Download PDF
+                </a>
+            </div>
+            <!-- Embedded PDF Dummy -->
+            <div class="flex-1 bg-[#323639] rounded-lg border border-white/10 overflow-hidden relative shadow-inner pr-12 mb-4">
+                <iframe src="res/pdf/DevangKapoor_Resume.pdf" class="w-full h-full border-none" title="Resume PDF"></iframe>
+            </div>
+        </div>
+    </aside>
+
+    <main class="transition-all duration-300">
+        
+        <!-- Home Section (Left Aligned) -->
+        <section id="home" class="relative min-h-screen flex items-center justify-start hero-bg">
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-black via-brand-black/90 to-transparent backdrop-blur-[2px]"></div>
+            
+            <div class="relative z-10 text-left max-w-4xl px-12 md:px-24 lg:px-32 flex flex-col items-start mt-16">
+                <h1 class="text-6xl md:text-8xl font-black tracking-tighter uppercase mb-4 drop-shadow-2xl leading-none">
+                    Devang <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-600">Kapoor</span>
+                </h1>
+                
+                <div class="w-32 h-1.5 bg-emerald-500 mb-8 rounded-full"></div>
+                
+                <p class="text-lg md:text-xl text-gray-300 font-light leading-relaxed max-w-2xl text-left">
+                    A passionate <strong class="text-white font-semibold">Gameplay & Engine Programmer</strong> focusing on low-level systems and high-performance architecture. 
+                    Specializing in <span class="text-emerald-400 font-semibold">C++</span>, 
+                    <span class="text-emerald-400 font-semibold">Unreal Engine 5</span>, and <span class="text-emerald-400 font-semibold">Godot</span>, 
+                    I bridge the gap between creative design and robust technical execution.
+                </p>
+
+                <a href="#games" class="mt-12 animate-bounce flex items-center justify-center w-12 h-12 rounded-full border border-white/30 hover:border-emerald-500 hover:text-emerald-500 transition-colors">
+                    <i class="fa-solid fa-arrow-down"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Games Section -->
+        <section id="games" class="min-h-screen bg-brand-green py-24 px-12 md:px-24 lg:px-32 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-px bg-white/20"></div>
+            
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-4xl md:text-5xl text-white font-bold uppercase tracking-widest mb-4">Released Games</h2>
+                <div class="w-full h-px bg-white/20 mb-16"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    
+                    <!-- Game Card 1 -->
+                    <a href="https://store.steampowered.com/app/3907250/Solnest/?curator_clanid=45097156" target="_blank" class="block group bg-brand-greenLight rounded-xl border border-white/10 overflow-hidden hover:border-emerald-500/50 transition-colors duration-500 shadow-2xl">
+                        <div class="aspect-video bg-black relative overflow-hidden">
+                            <img 
+                                src="res/vid/soulnest.gif" 
+                                alt="Solnest trailer preview" 
+                                 class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" 
+                            />
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-2xl text-white font-bold mb-2 group-hover:text-emerald-400 transition-colors">Soulnest</h3>
+                            <p class="text-emerald-500/70 text-sm font-bold mb-6 uppercase tracking-wider">Godot • GDScript • Multiplayer peer to peer</p>
+                            <ul class="space-y-3 text-white/90 font-light text-sm list-none">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                                    Shipped commercially on Steam as the sole developer, taking 100% ownership of the title's gameplay architecture and engine systems.
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                                    Designed robust, instance driven gameplay systems for complex hidden object logic, resulting in a zero bug rate for core mechanics.
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                                    Implemented a highly optimized scene design architecture alongside a custom save/load pipeline to ensure rapid iteration and stable asset management.
+                                </li>
+                            </ul>
+                        </div>
+                    </a>
+
+                    <!-- Game Card 2 -->
+                    <a href="https://store.steampowered.com/app/3907990/Silktrails_2_Cats_in_the_grove/?curator_clanid=45097156" target="_blank" class="block group bg-brand-greenLight rounded-xl border border-white/10 overflow-hidden hover:border-emerald-500/50 transition-colors duration-500 shadow-2xl">
+                        <div class="aspect-video bg-black relative overflow-hidden">
+                             <img 
+                                src="res/vid/silktrails.gif" 
+                                alt="Silktrails2 trailer preview" 
+                                 class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" 
+                            />
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-2xl text-white font-bold mb-2 group-hover:text-emerald-400 transition-colors">Silktrails2: Cats In The Grove</h3>
+                            <p class="text-emerald-500/70 text-sm font-bold mb-6 uppercase tracking-wider">Godot • GDScript • Multiplayer peer to peer</p>
+                            <ul class="space-y-3 text-white/90 font-light text-sm list-none">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                                    Engineered full Steam integrated multiplayer infrastructure handling matchmaking, lobbies, and RPC synchronization to deliver a low latency cooperative experience.
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                                    Built a highly modular framework for scene transitions and interactions, accelerating content production by 80% through pre validated, reusable systems.
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                                    Developed custom editor scripts and asset driven behaviors using Godot's @tool and @export features for rapid, real time level configuration.
+                                </li>
+                            </ul>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Unreleased Games Section -->
+        <section id="games unreleased" class="min-h-screen bg-brand-green py-24 px-12 md:px-24 lg:px-32 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-px bg-white/20"></div>
+            
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-4xl md:text-5xl text-white font-bold uppercase tracking-widest mb-4">Games Under Development</h2>
+                <div class="w-full h-px bg-white/20 mb-16"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    
+                    <!-- Game Card 1 -->
+                    <a href="https://store.steampowered.com/app/3639770/KILLBOUND/?curator_clanid=45097156" target="_blank" class="block group bg-brand-greenLight rounded-xl border border-white/10 overflow-hidden hover:border-emerald-500/50 transition-colors duration-500 shadow-2xl">
+                        <div class="aspect-video bg-black relative overflow-hidden">
+                            <img 
+                                src="res/vid/KillboundOptimised.gif" 
+                                alt="Killbound trailer preview" 
+                                 class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" 
+                            />
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-2xl text-white font-bold mb-2 group-hover:text-emerald-400 transition-colors">Killbound</h3>
+                            <p class="text-emerald-500/70 text-sm font-bold mb-6 uppercase tracking-wider">UE 5 • C++ • Blueprints • Niagara • Shaders</p>
+                            <ul class="space-y-3 text-white/90 font-light text-sm list-none">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                                    Engineered six custom weapon archetypes utilizing projectile and shell pooling, paired with 15+ GPU optimized Niagara systems to guarantee zero frame drops during heavy combat.
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                                    Architected a highly reusable, component-based parkour framework supporting wall runs, dashes, and rope swings across six optimized movement states.
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                                    Extended engine functionality via C++ for autonomous loading screens, and directed seamless first-person cinematic cutscenes to ensure uninterrupted narrative immersion.
+                                </li>
+                            </ul>
+                        </div>
+                    </a>
+
+                    <!-- Game Card 2 -->
+                    <a href="https://store.steampowered.com/app/3570350/Silkgrove/?curator_clanid=45097156" target="_blank" class="block group bg-brand-greenLight rounded-xl border border-white/10 overflow-hidden hover:border-emerald-500/50 transition-colors duration-500 shadow-2xl">
+                        <div class="aspect-video bg-black relative overflow-hidden">
+                             <img 
+                                src="res/vid/Silkgrove.gif" 
+                                alt="Silktrails2 trailer preview" 
+                                 class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" 
+                            />
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-2xl text-white font-bold mb-2 group-hover:text-emerald-400 transition-colors">Silkgrove</h3>
+                            <p class="text-emerald-500/70 text-sm font-bold mb-6 uppercase tracking-wider">UE 5 • C++ • Blueprints • Niagara • Shaders</p>
+                            <ul class="space-y-3 text-white/90 font-light text-sm list-none">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                                    Engineered a dynamic power-washing mechanic by calculating real time hit positions to update a Render Target, utilizing noise blended textures to simulate realistic dirt removal. Additionally, built a custom UI based 2D maze puzzle leveraging Unreal’s built in line drawing functions.
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                                    Implemented vehicle acceleration physics alongside code driven pathfollowing for autonomous movement. Authored specialized VFX, including a post-process radial wave material for a localized scanning effect, and optimized particle systems for vehicle exhaust and pesticide sprays.
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                                    Overhauled and seamlessly integrated complex UI architectures with core gameplay loops spanning crafting, inventory management, and mission tracking. Programmed immersive ambient AI behaviors, such as NPCs playing background games, to enhance world interactivity and realism.
+                                </li>
+                            </ul>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Jams Section -->
+        <section id="game-jams" class="min-h-screen bg-brand-green py-24 px-12 md:px-24 lg:px-32 relative">
+             <div class="absolute top-0 left-0 w-full h-px bg-white/10"></div>
+             
+             <div class="max-w-7xl mx-auto">
+                <h2 class="text-4xl md:text-5xl text-white font-bold uppercase tracking-widest mb-4">Game Jams</h2>
+                <div class="w-full h-px bg-white/20 mb-16"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Jam Card 1 -->
+                    <a href="https://devangkapoor.itch.io/restoration-of-alba" target="_blank" class="block group bg-brand-greenLight border border-white/10 rounded-lg overflow-hidden hover:border-emerald-500/50 transition-all shadow-xl">
+                        <div class="aspect-video bg-black relative overflow-hidden">
+                            <img 
+                                src="res/img/Accibility Game Jam.png" 
+                                alt="Restotation of Alba trailer preview" 
+                                 class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" 
+                            />
+                        </div>
+                        <div class="p-6 text-white">
+                            <h3 class="text-xl font-bold mb-1 group-hover:text-emerald-400 transition-colors">Accesibili-Tay Game Jam '26</h3>
+                            <p class="text-xs text-emerald-500/80 font-bold mb-4 uppercase">UE5 • Blueprints • 48 Hours</p>
+                            <ul class="text-sm font-light space-y-2 text-white/80">
+                                <li>• Handled narrative design and world building. Created a background story for character motivations and why the world is the way that is and how the combat comes into it.</li>
+                                <li>• Handled all the UI in the game connected UI based combat to the combat gameplay</li>
+                                <li>• Used Blueprints to create enemy AI logic and interaction of the enemy AI with the player</li>
+                            </ul>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Footer Section -->
+        <section id="about" class="bg-brand-grey border-t border-white/10 pt-20 pb-10 px-12 md:px-24 lg:px-32">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+                
+                <!-- About Info -->
+                <div class="md:col-span-1">
+                    <h2 class="text-2xl font-bold uppercase tracking-wider mb-6">About <span class="text-emerald-500">Me</span></h2>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6 font-light">
+                        I am a dedicated Gameplay and Engine Programmer driven by the technical challenges of bringing virtual worlds to life. Blending a strong mathematical foundation with modern software engineering practices to create performant, scalable, and genuinely fun experiences.
+                    </p>
+                    <a href="mailto:contact@devangkapoor.com" class="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 transition-colors text-sm font-semibold">
+                        <i class="fa-solid fa-paper-plane"></i> Let's build something great
+                    </a>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="md:col-span-1 md:pl-12">
+                    <h3 class="text-lg font-bold uppercase tracking-wider mb-6 text-white/80">Navigation</h3>
+                    <ul class="space-y-3 text-sm text-gray-400 font-light">
+                        <li><a href="#home" class="hover:text-emerald-400 transition-colors">Home Overview</a></li>
+                        <li><a href="#games" class="hover:text-emerald-400 transition-colors">Featured Games</a></li>
+                        <li><a href="#game-jams" class="hover:text-emerald-400 transition-colors">Game Jam Prototypes</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Location -->
+                <div class="md:col-span-1">
+                    <h3 class="text-lg font-bold uppercase tracking-wider mb-6 text-white/80">Contact & Info</h3>
+                    <ul class="space-y-4 text-sm text-gray-400 font-light">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot mt-1 text-emerald-500"></i>
+                            <div>
+                                <strong class="block text-white">Location</strong>
+                                Dundee, Scotland, UK (Willing to relocate)
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-envelope mt-1 text-emerald-500"></i>
+                            <div>
+                                <strong class="block text-white">Email</strong>
+                                <a href="mailto:contact@devangkapoor.com" class="hover:text-emerald-400 transition-colors">devangkapoor@zohomail.in</a>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-graduation-cap mt-1 text-emerald-500"></i>
+                            <div>
+                                <strong class="block text-white">Education</strong>
+                                Abertay University / VIT Bhopal
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="max-w-7xl mx-auto border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 Devang Kapoor. All rights reserved.</p>
+                <div class="flex gap-4">
+                    <a href="https://google.com" target="_blank" class="hover:text-white transition-colors">GitHub</a>
+                    <a href="https://www.linkedin.com/in/dkrr" target="_blank" class="hover:text-white transition-colors">LinkedIn</a>
+                    <a href="https://google.com" target="_blank" class="hover:text-white transition-colors">Twitter</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Active Link & Scroll JS -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const sections = document.querySelectorAll("section");
+            const navLinks = document.querySelectorAll(".nav-link");
+
+            // Scroll spy functionality
+            window.addEventListener("scroll", () => {
+                let current = "";
+                sections.forEach((section) => {
+                    const sectionTop = section.offsetTop;
+                    // Trigger point slightly above the section top
+                    if (pageYOffset >= sectionTop - 150) {
+                        current = section.getAttribute("id");
+                    }
+                });
+
+                navLinks.forEach((link) => {
+                    link.classList.remove("active");
+                    if (link.getAttribute("href").includes(current) && current !== "") {
+                        link.classList.add("active");
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
